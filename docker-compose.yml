@@ -1,0 +1,30 @@
+﻿services:
+  mongo:
+    image: mongo:7
+    container_name: ecommerce_mongo
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - ecommerce_net
+
+  api:
+    build: .
+    container_name: ecommerce_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URL=mongodb://mongo:27017
+    depends_on:
+      - mongo
+    networks:
+      - ecommerce_net
+
+volumes:
+  mongo_data:
+
+networks:
+  ecommerce_net:
